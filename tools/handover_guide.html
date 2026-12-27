@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use Tarjuman</title>
+<style>
+  :root { --ink: #1c2320; --muted: #5f6d67; --accent: #157a5c; --line: #e2ddd0; --bg: #faf8f3; --gold: #8a6a24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Segoe UI", system-ui, Arial, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 32px 24px 60px; }
+  header { border-bottom: 2px solid var(--accent); padding-bottom: 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 28px; }
+  h1 small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); margin-top: 4px; }
+  nav a { margin-left: 12px; color: var(--accent); font-weight: 600; text-decoration: none; }
+  h2 { font-size: 19px; margin: 30px 0 10px; color: var(--accent); }
+  ol, ul { padding-inline-start: 24px; margin: 0; }
+  li { margin: 7px 0; }
+  .box { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; margin: 12px 0; }
+  .tip { border-inline-start: 4px solid var(--gold); background: #fff8ea; padding: 10px 16px; border-radius: 8px; margin: 14px 0; }
+  b.k { background: #eef6f2; border: 1px solid #cfe5db; border-radius: 6px; padding: 0 6px; font-weight: 600; white-space: nowrap; }
+  .ar { font-family: "Segoe UI", "Noto Naskh Arabic", Tahoma, sans-serif; font-size: 17px; line-height: 1.9; }
+  .ar nav a { margin-left: 0; margin-right: 12px; }
+  hr { border: 0; border-top: 2px dashed var(--line); margin: 50px 0; }
+  @media print { body { background: #fff; } nav { display: none; } hr { page-break-after: always; border: 0; } .box { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+
+<!-- ============================== ENGLISH ============================== -->
+<section id="en">
+<header>
+  <h1>Tarjuman — live khutbah translation<small>Guide for the person running it on Fridays</small></h1>
+  <nav><a href="#ar">العربية ↓</a></nav>
+</header>
+
+<p>Tarjuman listens to the imam, shows the Arabic and a translation on the projector, and on everyone's phone in the language they choose. Quran verses are shown with a published translation (📖), and quoted hadith with their source (📜).</p>
+
+<h2>What you need</h2>
+<div class="box"><ul>
+  <li>A <b>Windows laptop</b> (Windows 10 or 11) with <b>internet</b>: the mosque Wi-Fi or a phone hotspot.</li>
+  <li>A <b>microphone</b>. The laptop's own microphone works if it is close to the imam. A USB microphone, or a cable from the mosque's sound system, is better.</li>
+  <li>The <b>projector</b> connected to the laptop as a second screen (optional).</li>
+  <li>The <b>OpenRouter key</b> you received separately. It is a long text that starts with <code>sk-or-</code>.</li>
+</ul></div>
+
+<h2>Once, before the first Friday (about 10 minutes, do it a day early)</h2>
+<div class="box"><ol>
+  <li>Right-click the zip file → <b>Properties</b>. If there is an <b>Unblock</b> box at the bottom, tick it → <b>OK</b>. Then right-click → <b>Extract All…</b> → choose your Desktop.</li>
+  <li>Open the <b>Tarjuman</b> folder and double-click <b class="k">Start Tarjuman</b>.<br>
+      If Windows says <i>"Windows protected your PC"</i>, click <b>More info</b> → <b>Run anyway</b>.<br>
+      A black window opens. <b>Leave it open</b>: closing it stops Tarjuman. The control panel opens in your browser.</li>
+  <li>Go to the <b class="k">Settings</b> tab, paste the key, and click <b class="k">Save key</b>. You only do this once.</li>
+  <li>Go to the <b class="k">Live</b> tab. Choose the microphone, click <b class="k">Test level</b> and speak. The bar should move. Click <b class="k">Stop test</b>.</li>
+  <li>Click <b class="k">▶ Demo</b> and <b class="k">🖥 Projector screen</b> to see how it looks. Scan the QR code with your phone, and tap <b class="k">🎧 Listen</b> on it to try the voice (about 2 cents).</li>
+</ol></div>
+
+<h2>Every Friday</h2>
+<div class="box"><ol>
+  <li><b>10 minutes before the khutbah:</b> double-click <b class="k">Start Tarjuman</b> and wait for the control panel.</li>
+  <li>Click <b class="k">🖥 Projector screen</b>, drag that window onto the projector, and click inside it to make it full screen. The QR code for phones is in the corner.</li>
+  <li><b>When the imam starts:</b> click <b class="k">▶ Start</b>. The Arabic appears first, then the translations.</li>
+  <li><b>After the khutbah:</b> click <b class="k">■ Stop</b>, then close the black window.</li>
+</ol></div>
+<div class="tip">Keep the laptop <b>plugged in</b>. Tarjuman keeps the laptop and screen awake while it is running.<br>
+The phone link is <b>new every time</b> Tarjuman starts. The projector always shows the current QR code, so don't print it.<br>
+<b>Listening:</b> people can tap <b class="k">🎧 Listen</b> on their phone to hear the translation. Ask them to use <b>earphones</b> and to keep the page open.</div>
+
+<h2>If something goes wrong</h2>
+<div class="box"><ul>
+  <li><b>No text appears:</b> does the bar move when the imam speaks? Is the right microphone chosen? Is the internet working?</li>
+  <li><b>A red message about credit or the key:</b> the key's spending limit is used up, or the key is wrong. Contact the person who gave you the key.</li>
+  <li><b>Phones cannot open the link:</b> open the <b class="k">Sharing &amp; QR</b> tab. It should say <i>online</i>. If it doesn't, wait a minute, or close the black window and start again. The projector then shows the new QR code.</li>
+  <li><b>You closed the browser by mistake:</b> double-click <b class="k">Start Tarjuman</b> again. This reopens the control panel without interrupting anything.</li>
+  <li><b>Cost:</b> shown at the top of the control panel. Subtitles are usually well under $1 per khutbah. The voice adds roughly $0.50–1 for each language someone listens to. To switch it off: <b class="k">Settings</b> → <b>Voice</b>.</li>
+  <li><b>No sound on a phone:</b> turn up the volume, then tap <b class="k">■ Stop</b> and <b class="k">🎧 Listen</b> again. The voice starts with the next sentence.</li>
+</ul></div>
+<p style="color:var(--muted);font-size:14px">The translation is made by AI and can contain mistakes. Quran verses marked 📖 use a published translation.</p>
+</section>
+
+<hr>
+
+<!-- ============================== ARABIC ============================== -->
+<section id="ar" class="ar" dir="rtl" lang="ar">
+<header>
+  <h1>ترجمان — الترجمة المباشرة لخطبة الجمعة<small>دليل لمن يشغّله يوم الجمعة</small></h1>
+  <nav><a href="#en">English ↑</a></nav>
+</header>
+
+<p>يستمع «ترجمان» إلى الإمام، ويعرض النص العربي وترجمته على شاشة العرض (البروجكتر)، وعلى هاتف كل مصلٍّ باللغة التي يختارها. تُعرض الآيات القرآنية بترجمة معتمدة منشورة (📖)، والأحاديث مع مصدرها ورقمها (📜).</p>
+
+<h2>ما تحتاج إليه</h2>
+<div class="box"><ul>
+  <li><b>حاسوب محمول بنظام ويندوز</b> (10 أو 11) متصل <b>بالإنترنت</b>: شبكة المسجد أو نقطة اتصال من الهاتف.</li>
+  <li><b>ميكروفون</b>: ميكروفون الحاسوب يكفي إن كان قريبًا من الإمام، والأفضل ميكروفون USB أو كابل من جهاز الصوت في المسجد.</li>
+  <li><b>البروجكتر</b> موصولًا بالحاسوب كشاشة ثانية (اختياري).</li>
+  <li><b>مفتاح OpenRouter</b> الذي أُرسل إليك منفصلًا، وهو نص طويل يبدأ بـ <code dir="ltr">sk-or-</code>.</li>
+</ul></div>
+
+<h2>مرة واحدة قبل أول جمعة (نحو ١٠ دقائق، ويُفضَّل قبلها بيوم)</h2>
+<div class="box"><ol>
+  <li>انقر بزر الفأرة الأيمن على الملف المضغوط ← <b>Properties</b>. إن وُجد مربع <b>Unblock</b> في الأسفل فضع عليه علامة ← <b>OK</b>. ثم انقر بالزر الأيمن ← <b>Extract All…</b> ← واختر سطح المكتب.</li>
+  <li>افتح مجلد <b>Tarjuman</b> وانقر نقرًا مزدوجًا على <b class="k">Start Tarjuman</b>.<br>
+      إن ظهرت رسالة <i>«Windows protected your PC»</i> فاضغط <b>More info</b> ثم <b>Run anyway</b>.<br>
+      ستظهر نافذة سوداء: <b>اتركها مفتوحة</b>، فإغلاقها يوقف البرنامج. وستُفتح لوحة التحكم في المتصفح.</li>
+  <li>ادخل تبويب <b class="k">Settings</b>، والصق المفتاح، واضغط <b class="k">Save key</b>. يكفي ذلك مرة واحدة.</li>
+  <li>ادخل تبويب <b class="k">Live</b>، واختر الميكروفون، واضغط <b class="k">Test level</b> وتكلّم: يجب أن يتحرك الشريط. ثم اضغط <b class="k">Stop test</b>.</li>
+  <li>اضغط <b class="k">▶ Demo</b> و<b class="k">🖥 Projector screen</b> لترى الشكل، وامسح رمز QR بهاتفك، ثم اضغط فيه <b class="k">🎧 Listen</b> لتجربة الصوت (نحو سنتين).</li>
+</ol></div>
+
+<h2>كل جمعة</h2>
+<div class="box"><ol>
+  <li><b>قبل الخطبة بعشر دقائق:</b> انقر نقرًا مزدوجًا على <b class="k">Start Tarjuman</b> وانتظر لوحة التحكم.</li>
+  <li>اضغط <b class="k">🖥 Projector screen</b>، واسحب النافذة إلى شاشة البروجكتر، وانقر داخلها لتملأ الشاشة. رمز QR للهواتف يظهر في الزاوية.</li>
+  <li><b>عند بدء الإمام:</b> اضغط <b class="k">▶ Start</b>. يظهر النص العربي أولًا ثم الترجمات.</li>
+  <li><b>بعد الخطبة:</b> اضغط <b class="k">■ Stop</b>، ثم أغلق النافذة السوداء.</li>
+</ol></div>
+<div class="tip">أبقِ الحاسوب <b>موصولًا بالكهرباء</b>. البرنامج يمنع الحاسوب والشاشة من النوم ما دام يعمل.<br>
+رابط الهواتف <b>يتغيّر في كل تشغيل</b>، والبروجكتر يعرض دائمًا رمز QR الحالي، فلا تطبعه.<br>
+<b>الاستماع:</b> يمكن لكل مصلٍّ أن يضغط <b class="k">🎧 Listen</b> في هاتفه ليسمع الترجمة. اطلب منهم استعمال <b>سماعات الأذن</b> وإبقاء الصفحة مفتوحة.</div>
+
+<h2>إن حدثت مشكلة</h2>
+<div class="box"><ul>
+  <li><b>لا يظهر أي نص:</b> هل يتحرك الشريط عندما يتكلم الإمام؟ هل اخترت الميكروفون الصحيح؟ هل الإنترنت يعمل؟</li>
+  <li><b>رسالة حمراء عن الرصيد أو المفتاح:</b> نفد حدّ الإنفاق المسموح للمفتاح أو المفتاح غير صحيح، فتواصل مع من أعطاك المفتاح.</li>
+  <li><b>الهواتف لا تفتح الرابط:</b> افتح تبويب <b class="k">Sharing &amp; QR</b>، ويجب أن يظهر <i>online</i>. إن لم يظهر فانتظر دقيقة، أو أغلق النافذة السوداء وشغّل البرنامج من جديد، وسيعرض البروجكتر رمز QR الجديد.</li>
+  <li><b>أغلقت المتصفح خطأً:</b> انقر نقرًا مزدوجًا على <b class="k">Start Tarjuman</b> مرة أخرى، فتُفتح لوحة التحكم دون أن يتوقف شيء.</li>
+  <li><b>التكلفة:</b> تظهر أعلى لوحة التحكم، والترجمة المكتوبة عادةً أقل بكثير من دولار واحد للخطبة. ويضيف الصوت نحو نصف دولار إلى دولار لكل لغة يستمع إليها أحد. لإيقافه: <b class="k">Settings</b> ← <b>Voice</b>.</li>
+  <li><b>لا صوت في الهاتف:</b> ارفع مستوى الصوت، ثم اضغط زر الإيقاف <b class="k">■</b> وبعده زر الاستماع <b class="k">🎧</b> من جديد. يبدأ الصوت مع الجملة التالية.</li>
+</ul></div>
+<p style="color:var(--muted);font-size:15px">الترجمة بالذكاء الاصطناعي وقد تحتوي أخطاء. أما الآيات المعلَّمة بـ 📖 فتُعرض بترجمة معتمدة منشورة.</p>
+</section>
+
+</main>
+</body>
+</html>

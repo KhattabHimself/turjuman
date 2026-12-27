@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarjuman — control panel</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="admin">
+<div class="top">
+  <div class="brand">ترجمان <span>Tarjuman</span> <small id="version"></small></div>
+  <span class="pill" id="statePill">Idle</span>
+  <span class="pill" id="costPill" title="Spent this session (reported by OpenRouter)">$0.000</span>
+  <span class="pill" id="viewersPill" title="Phones watching now">📱 0</span>
+  <div class="spacer"></div>
+  <a class="btn" href="/screen" target="tarjuman-screen" id="openScreen">🖥 Projector screen</a>
+  <a class="btn" href="/preview" target="_blank">📱 Phone preview</a>
+  <button class="btn primary big" id="startBtn">▶ Start</button>
+</div>
+<nav>
+  <button data-page="live" class="active">Live</button>
+  <button data-page="share">Sharing &amp; QR</button>
+  <button data-page="settings">Settings</button>
+  <button data-page="batch">Recordings → subtitles</button>
+  <button data-page="history">History</button>
+</nav>
+
+<!-- ============================ LIVE ============================ -->
+<section class="page active" id="page-live">
+  <div class="alert err" id="errBox"></div>
+  <div class="alert info" id="setupBox"></div>
+  <div class="grid two">
+    <div class="grid">
+      <div class="card">
+        <h3>Audio input</h3>
+        <div class="field">
+          <select id="device"></select>
+        </div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="meter-label"><span id="meterDb">—</span><span id="speechInd"></span></div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="testBtn">🎤 Test level</button>
+          <button class="btn small" id="refreshDevices">↻ Refresh list</button>
+        </div>
+        <p class="help">Speak normally: the bar should reach the green–yellow zone. "(PC sound)" entries capture what this computer plays, e.g. a YouTube khutbah for testing.</p>
+      </div>
+      <div class="card">
+        <h3>Languages</h3>
+        <div id="langSummary" class="muted" style="line-height:1.6"></div>
+        <p class="help">Change them on the Settings tab.</p>
+      </div>
+      <div class="card">
+        <h3>Announcement</h3>
+        <div class="field"><textarea id="annText" rows="2" placeholder="e.g. Please silence your phones"></textarea></div>
+        <div class="row">
+          <select id="annSecs" class="btn small">
+            <option value="15">15 s</option><option value="30" selected>30 s</option><option value="60">1 min</option><option value="300">5 min</option><option value="0">until cleared</option>
+          </select>
+          <button class="btn small primary" id="annShow">Show</button>
+          <button class="btn small" id="annClear">Clear</button>
+          <button class="btn small" id="clearScreen" title="Remove all subtitles from screens and phones">Clear subtitles</button>
+          <button class="btn small" id="demoBtn" title="Plays a short sample to the projector and phones (free, unless a phone taps Listen: then about 2 cents)">▶ Demo</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Live transcript <span class="muted" id="feedInfo" style="text-transform:none;letter-spacing:0"></span></h3>
+      <div class="feed" id="feed"><p class="muted">Press Start. Each sentence appears here in Arabic first, then in every language.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SHARE ============================ -->
+<section class="page" id="page-share">
+  <div class="grid two">
+    <div class="card">
+      <h3>How phones connect</h3>
+      <label class="check"><input type="radio" name="share" value="internet"> <b>Internet link</b>&nbsp;<span class="muted">(works on mobile data and Wi-Fi)</span></label>
+      <label class="check"><input type="radio" name="share" value="lan"> <b>Mosque Wi-Fi only</b>&nbsp;<span class="muted">(phones must join this laptop's network)</span></label>
+      <label class="check"><input type="radio" name="share" value="off"> <b>Off</b>&nbsp;<span class="muted">(projector only)</span></label>
+      <p class="help">The internet link is a free Cloudflare address that changes each time the app starts. The projector shows the current QR code automatically, so nobody needs to type it. Only the read-only phone page is reachable; this control panel never is.</p>
+      <div style="margin-top:16px">
+        <div class="muted" style="font-size:13px;margin-bottom:6px">Phone link <span id="tunnelStatus" class="pill"></span></div>
+        <div class="share-url" id="shareUrl">—</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn small" id="copyUrl">Copy link</button>
+          <a class="btn small" id="openUrl" target="_blank" href="#">Open</a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>QR code</h3>
+      <div class="qrbox"><img id="qrPreview" alt="QR code" hidden></div>
+      <p class="help" id="qrHelp">Shown on the projector screen in the corner (can be turned off in Settings → Projector).</p>
+      <h3 style="margin-top:22px">Watching now</h3>
+      <div id="viewers" class="muted">Nobody yet.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ SETTINGS ============================ -->
+<section class="page" id="page-settings">
+  <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+    <div class="card">
+      <h3>OpenRouter key</h3>
+      <div id="keyState" class="muted" style="margin-bottom:10px"></div>
+      <div class="field"><input type="password" id="keyInput" placeholder="sk-or-v1-…" autocomplete="off"></div>
+      <div class="row">
+        <button class="btn primary small" id="saveKey">Save key</button>
+        <button class="btn small" id="refreshKey">↻ Check balance</button>
+        <button class="btn small" id="removeKey">Remove</button>
+      </div>
+      <p class="help">Create one at <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a> (set a credit limit). It is stored in Windows Credential Manager, not in a file.</p>
+    </div>
+    <div class="card">
+      <h3>AI models</h3>
+      <label class="field"><span>Speech recognition</span><select id="stt_model" data-setting></select></label>
+      <label class="field"><span>Translation</span><select id="translation_model" data-setting></select></label>
+      <label class="field"><span>Dialect hint (optional)</span><input type="text" id="dialect_hint" data-setting placeholder="e.g. Egyptian Arabic"></label>
+      <p class="help">Quran verses that are recognised use the published translation (no AI). Changes apply from the next sentence.</p>
+      <label class="field"><span>Add another model from OpenRouter</span><input type="text" id="modelName" list="modelCatalog" placeholder="e.g. Cohere: Transcribe 2 Nano" autocomplete="off"></label>
+      <datalist id="modelCatalog"></datalist>
+      <div class="row"><button class="btn small" id="addModel">+ Add</button></div>
+      <p class="help" id="modelMsg" role="status">Type a name, or paste its id or link from <a href="https://openrouter.ai/models" target="_blank" rel="noopener">openrouter.ai/models</a>. It goes into the right list by itself: speech recognition, translation or voice.</p>
+      <div id="customModels"></div>
+    </div>
+    <div class="card">
+      <h3>Voice (listen on phones)</h3>
+      <label class="check"><input type="checkbox" id="voice_enabled" data-setting> Show a 🎧 Listen button on phones</label>
+      <label class="field"><span>Voice service</span><select id="voice_model" data-setting></select></label>
+      <label class="field" id="voiceNameField" hidden><span>Voice</span><select id="voice_name" data-setting></select></label>
+      <label class="field" id="voiceGenderField"><span>Voice</span><select id="voice_gender" data-setting><option value="male">Male</option><option value="female">Female</option></select></label>
+      <p class="help">Reads the translation aloud in each listener's language, for earphones. It costs money only while someone is listening: roughly $0.50–1 per language for a 20-minute khutbah (Gemini: about $0.20). The number of listeners doesn't matter.</p>
+    </div>
+    <div class="card" style="grid-column: 1 / -1">
+      <h3>Languages</h3>
+      <label class="field" style="max-width:420px"><span>The speaker talks in</span><select id="spoken_language" data-setting></select></label>
+      <p class="help" style="margin-top:-6px">Not Arabic? Then Arabic becomes one of the translations. Quran and hadith recognition works only for Arabic speech.</p>
+      <label class="check"><input type="radio" name="langmode" value="all"> <b>Every language on phones</b>&nbsp;<span class="muted">— each person picks any of the 35 languages; one is translated only while someone is reading it</span></label>
+      <label class="check"><input type="radio" name="langmode" value="fixed"> <b>Only the languages ticked below</b></label>
+      <div class="muted" id="langGridLabel" style="font-size:13px;margin:14px 0 8px"></div>
+      <div class="langs" id="langGrid"></div>
+      <p class="help">Each language being translated is one extra (cheap) AI call per sentence. Languages marked 📖 have a published Quran translation for recognised verses.</p>
+    </div>
+    <div class="card">
+      <h3>Projector</h3>
+      <div class="field"><span>Languages on the projector (max 2)</span><div id="screenLangs" class="langs"></div></div>
+      <label class="check"><input type="checkbox" id="screen_show_arabic" data-setting> Show the Arabic above the translation</label>
+      <label class="check"><input type="checkbox" id="screen_show_qr" data-setting> Show the QR code</label>
+      <label class="field"><span>Text size: <b id="fontVal"></b> px</span><input type="range" id="screen_font_px" min="24" max="120" data-setting></label>
+      <label class="field"><span>Lines on screen: <b id="linesVal"></b></span><input type="range" id="screen_lines" min="1" max="6" data-setting></label>
+      <label class="field"><span>Theme</span><select id="screen_theme" data-setting><option value="dark">Dark (black background)</option><option value="light">Light (white background)</option></select></label>
+    </div>
+    <div class="card">
+      <h3>Recognition</h3>
+      <label class="check"><input type="checkbox" id="quran_matching" data-setting> Recognise Quran verses (📖 published translation)</label>
+      <label class="check"><input type="checkbox" id="hadith_matching" data-setting> Recognise hadith (📜 collection and number)</label>
+      <div id="refStatus" class="muted" style="font-size:13px;margin:6px 0 14px"></div>
+      <label class="field"><span>Pause that ends a sentence: <b id="pauseVal"></b> ms</span><input type="range" id="pause_ms" min="300" max="1200" step="50" data-setting></label>
+      <label class="field"><span>Longest sentence: <b id="maxVal"></b> s</span><input type="range" id="max_segment_s" min="6" max="20" step="1" data-setting></label>
+      <label class="check"><input type="checkbox" id="save_audio" data-setting> Keep the session audio (WAV, for review)</label>
+      <p class="help">Shorter pause = subtitles sooner but more fragments. For a slow, dramatic speaker raise it; for fast speech lower it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BATCH ============================ -->
+<section class="page" id="page-batch">
+  <div class="grid two">
+    <div class="card">
+      <h3>Make subtitles from a recording</h3>
+      <div class="field"><span>Audio or video file</span><input type="file" id="batchFile" accept="audio/*,video/*"></div>
+      <div class="field"><span>Languages</span><div class="langs" id="batchLangs"></div></div>
+      <button class="btn primary" id="batchStart">Create subtitles</button>
+      <p class="help">You get an .srt file per language (for YouTube, VLC, video editors) plus a transcript with Quran and hadith references.</p>
+    </div>
+    <div class="card">
+      <h3>Jobs</h3>
+      <table class="list"><thead><tr><th>File</th><th>Status</th><th>Files</th></tr></thead><tbody id="jobs"></tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ HISTORY ============================ -->
+<section class="page" id="page-history">
+  <div class="card">
+    <h3>Past sessions</h3>
+    <table class="list"><thead><tr><th>Date</th><th>Length</th><th>Lines</th><th>Cost</th><th>Export</th></tr></thead><tbody id="sessions"></tbody></table>
+  </div>
+</section>
+
+<script src="/static/common.js"></script>
+<script src="/static/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# Downloaded on first start (Quran and hadith, about 114 MB)
+/data/
+# Built by tools/build_portable.py
+/dist/
+# Never commit keys or local settings
+.env
+*.log
+/settings.json

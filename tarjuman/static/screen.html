@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tarjuman — projector</title>
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="screen">
+<div class="hint" id="hint">Click anywhere for full screen · press F11 · move this window to the projector</div>
+<div id="lines"></div>
+<div class="idle" id="idle"></div>
+<div class="announce" id="announce"></div>
+<div class="qr" id="qr" hidden>
+  <img id="qrimg" alt="QR code">
+  <div id="qrtext">Scan for live translation<br>in your language</div>
+  <div class="url" id="qrurl"></div>
+</div>
+<script src="/static/common.js"></script>
+<script src="/static/screen.js"></script>
+</body>
+</html>

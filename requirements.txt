@@ -1,0 +1,16 @@
+# Tarjuman: live khutbah translation (OpenRouter)
+fastapi==0.128.0
+uvicorn[standard]==0.40.0
+httpx==0.28.1
+pydantic==2.12.5
+numpy==2.4.2
+scipy==1.16.3
+sounddevice==0.5.3
+SoundCard==0.4.6
+webrtcvad-wheels==2.0.14
+keyring==25.6.0
+segno==1.6.6
+av==16.0.1
+rapidfuzz==3.14.3
+python-multipart==0.0.20
+pytest==9.0.2
